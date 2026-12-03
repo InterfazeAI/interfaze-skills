@@ -36,9 +36,9 @@ Extract structured data from web pages by including a URL in the prompt and defi
 
 ## Setup
 
-Every SDK reads the API key from `INTERFAZE_API_KEY`, and the SDK examples below need an API key. If `INTERFAZE_API_KEY` is unset, the Vercel AI SDK and OpenAI SDK clients read `OPENAI_API_KEY` instead and send it to Interfaze.
+The Interfaze and LangChain SDKs read `INTERFAZE_API_KEY` automatically when set. Without a key, these SDKs (1.0.5 or later) run keyless from server-side code. The Vercel AI SDK (`@ai-sdk/openai`) and OpenAI SDK examples require an API key. If `INTERFAZE_API_KEY` is unset, those two clients read `OPENAI_API_KEY` and send it to Interfaze.
 
-To try Interfaze without an API key, send a direct API request from server-side code and leave out the `Authorization` header. Interfaze limits keyless requests from each IP address and does not accept them from a browser. See [Try Interfaze without an API key](https://interfaze.ai/docs#try-interfaze-without-an-api-key) and [keyless limits](https://interfaze.ai/docs/limits#keyless-access).
+You can also send a direct server-side HTTP request without an `Authorization` header. Interfaze limits keyless requests from each IP address and does not accept them from a browser. See [Try Interfaze without an API key](https://interfaze.ai/docs#try-interfaze-without-an-api-key) and [keyless limits](https://interfaze.ai/docs/limits#keyless-access).
 
 ### TypeScript — Interfaze SDK
 
@@ -80,7 +80,7 @@ npm install @interfaze-ai/langchain
 ```ts
 import { ChatInterfaze } from "@interfaze-ai/langchain";
 
-const interfaze = new ChatInterfaze({ apiKey: process.env.INTERFAZE_API_KEY });
+const interfaze = new ChatInterfaze();
 ```
 
 ### Python — Interfaze SDK
@@ -102,10 +102,9 @@ pip install interfaze-langchain
 ```
 
 ```python
-import os
 from interfaze_langchain import ChatInterfaze
 
-interfaze = ChatInterfaze(api_key=os.environ["INTERFAZE_API_KEY"])
+interfaze = ChatInterfaze()
 ```
 
 ### Already using the OpenAI SDK?
