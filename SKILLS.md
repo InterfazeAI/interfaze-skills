@@ -6,7 +6,7 @@ Interfaze AI is a proprietary multimodal model with first-party SDKs for TypeScr
 
 - **Base URL:** `https://api.interfaze.ai/v1` (built into the first-party SDKs)
 - **Model:** `interfaze` (built into the first-party SDKs)
-- **Auth:** `Authorization: Bearer $INTERFAZE_API_KEY`
+- **Auth:** `Authorization: Bearer $INTERFAZE_API_KEY`. Omit the header for server-side keyless access (see [Setup](#setup)).
 
 ## Contents
 
@@ -20,7 +20,9 @@ Interfaze AI is a proprietary multimodal model with first-party SDKs for TypeScr
 
 ## Setup
 
-The same client setup applies to every skill below. Every SDK reads the API key from `INTERFAZE_API_KEY`.
+The same client setup applies to every skill below. The Interfaze and LangChain SDKs read `INTERFAZE_API_KEY` automatically when set. Without a key, these SDKs (1.0.5 or later) run keyless from server-side code. The Vercel AI SDK (`@ai-sdk/openai`) and OpenAI SDK examples require an API key. If `INTERFAZE_API_KEY` is unset, those two clients read `OPENAI_API_KEY` and send it to Interfaze.
+
+You can also send a direct server-side HTTP request without an `Authorization` header. Interfaze limits keyless requests from each IP address and does not accept them from a browser. See [Try Interfaze without an API key](https://interfaze.ai/docs#try-interfaze-without-an-api-key) and [keyless limits](https://interfaze.ai/docs/limits#keyless-access).
 
 ### TypeScript — Interfaze SDK
 
@@ -62,7 +64,7 @@ npm install @interfaze-ai/langchain
 ```ts
 import { ChatInterfaze } from "@interfaze-ai/langchain";
 
-const interfaze = new ChatInterfaze({ apiKey: process.env.INTERFAZE_API_KEY });
+const interfaze = new ChatInterfaze();
 ```
 
 ### Python — Interfaze SDK
@@ -84,10 +86,9 @@ pip install interfaze-langchain
 ```
 
 ```python
-import os
 from interfaze_langchain import ChatInterfaze
 
-interfaze = ChatInterfaze(api_key=os.environ["INTERFAZE_API_KEY"])
+interfaze = ChatInterfaze()
 ```
 
 ### Already using the OpenAI SDK?
